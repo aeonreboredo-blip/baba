@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Be My Valentine ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #ffdde1, #ff9a9e);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+h1 {
+    margin-top: 120px;
+    font-size: 40px;
+    color: #d6336c;
+    min-height: 150px;
+    padding: 0 20px;
+    white-space: pre-wrap;
+}
+
+/* ✨ Blinking Cursor */
+.cursor {
+    display: inline-block;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 50%, 100% { opacity: 1; }
+    25%, 75% { opacity: 0; }
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 20px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    position: absolute;
+}
+
+#yesBtn {
+    background-color: #ff4d6d;
+    color: white;
+    left: 45%;
+    top: 50%;
+}
+
+#noBtn {
+    background-color: #6c757d;
+    color: white;
+    left: 55%;
+    top: 50%;
+}
+
+.heart {
+    position: absolute;
+    font-size: 22px;
+    animation: floatUp 4s linear forwards;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-250px); opacity: 0; }
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    opacity: 0.8;
+    animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(600px) rotate(720deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1 id="mainText">RICHELLE ANNE SAZON NUÑEZ 
+Will You Be My Valentine? 💖</h1>
+
+<button id="yesBtn" onclick="sayYes()">Yes ❤️</button>
+<button id="noBtn">No 😅</button>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const mainText = document.getElementById("mainText");
+
+// 😈 No button runs away
+function moveNo() {
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+noBtn.addEventListener("click", moveNo);
+
+// 💖 When Yes is clicked
+function sayYes() {
+
+    document.getElementById("yesBtn").remove();
+    document.getElementById("noBtn").remove();
+
+    startMusic();
+    launchConfetti();
+    startHearts();
+    typeMessage();
+}
+
+// 🎶 Music autoplay
+function startMusic() {
+    const music = document.createElement("audio");
+    music.src = "love.mp3";
+    music.autoplay = true;
+    music.loop = true;
+    music.volume = 1;
+    document.body.appendChild(music);
+    music.play().catch(() => {});
+}
+
+// 🎉 Confetti
+function launchConfetti() {
+    for (let i = 0; i < 120; i++) {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.style.backgroundColor = randomColor();
+        confetti.style.left = Math.random() * window.innerWidth + "px";
+        confetti.style.top = "-10px";
+        confetti.style.animationDuration = (2 + Math.random() * 2) + "s";
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 3000);
+    }
+}
+
+function randomColor() {
+    const colors = ["#ff4d6d", "#ff85a1", "#ffd6e0", "#ff99c8", "#ffc2d1"];
+    return colors[Math.floor(Math.random() * colors.length)];
+}
+
+// 💕 Floating hearts
+function startHearts() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.bottom = "0px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 4000);
+    }, 300);
+}
+
+// ✍️ Slower Typewriter with blinking cursor
+function typeMessage() {
+    const message = `I KNEW IT CRUSH MO KO!!!💕
+
+From the moment I met you, my world became brighter.
+You are my happiness, my heart, and my forever.
+I love you more than words can ever explain ❤️
+HAPPY VALENTINES DAY MAHAL! THANK YOU FOR BEING YOU!
+HOPE NA HAPPY KA SA GIFT KO! I LOVE U`;
+
+    let i = 0;
+    mainText.innerHTML = '<span id="text"></span><span class="cursor">|</span>';
+    const textSpan = document.getElementById("text");
+
+    function typing() {
+        if (i < message.length) {
+            textSpan.innerHTML += message[i] === "\n" ? "<br><br>" : message[i];
+            i++;
+            setTimeout(typing, 80); // slower typing speed
+        }
+    }
+
+    typing();
+}
+</script>
+
+</body>
+</html>
